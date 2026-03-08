@@ -1,0 +1,12 @@
+Package: bandwicsh
+Version: __VERSION__
+Architecture: all
+Maintainer: zaz <zaz@example.com>
+Depends: gnome-shell
+Section: gnome
+Priority: optional
+Installed-Size: 64
+Description: Real-time bandwidth monitor GNOME Shell extension
+ Bandwicsh displays a live download/upload speed indicator
+ with a Wi-Fi signal icon in the top-right GNOME panel.
+ Speeds are shown in Kb/s, Mb/s or Gb/s depending on load.

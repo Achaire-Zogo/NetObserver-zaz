@@ -1,0 +1,39 @@
+/* ─── Bandwicsh – Panel Widget ─────────────────────────────────────────── */
+
+.bandwicsh-box {
+    spacing: 6px;
+    padding: 0 6px;
+}
+
+.bandwicsh-wifi-icon {
+    icon-size: 16px;
+    padding-right: 4px;
+}
+
+.bandwicsh-label-box {
+    spacing: 0px;
+}
+
+.bandwicsh-dl,
+.bandwicsh-ul {
+    font-size: 9px;
+    font-weight: bold;
+    font-family: 'Monospace';
+    min-width: 88px;
+    text-align: right;
+}
+
+.bandwicsh-dl {
+    color: #6cf;
+}
+
+.bandwicsh-ul {
+    color: #f96;
+}
+
+/* ─── Popup menu ────────────────────────────────────────────────────────── */
+
+.bandwicsh-menu-info {
+    font-size: 11px;
+    opacity: 0.75;
+}

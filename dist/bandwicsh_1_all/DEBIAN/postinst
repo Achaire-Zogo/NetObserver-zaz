@@ -1,0 +1,19 @@
+#!/bin/bash
+set -e
+
+UUID="bandwicsh@zaz.gnome"
+SYS_EXT_DIR="/usr/share/gnome-shell/extensions/${UUID}"
+
+echo "──────────────────────────────────────────────"
+echo "  Bandwicsh – post-install"
+echo "──────────────────────────────────────────────"
+echo "  Extension installed to:"
+echo "  ${SYS_EXT_DIR}"
+echo ""
+echo "  To enable the extension, run:"
+echo "    gnome-extensions enable ${UUID}"
+echo ""
+echo "  Or open GNOME Extensions app and toggle Bandwicsh on."
+echo "──────────────────────────────────────────────"
+
+exit 0
