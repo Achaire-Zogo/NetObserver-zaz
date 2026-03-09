@@ -129,13 +129,19 @@ CMDEOF
   chmod +x "${BIN_CMD}"
   echo -e "${GREEN}✓ Global command installed: ${BOLD}bandwicsh${NC}"
 
-  # Ensure ~/.local/bin is on PATH (add to .bashrc if missing)
+  # Ensure ~/.local/bin is on PATH
   if [[ ":${PATH}:" != *":${BIN_DIR}:"* ]]; then
-    echo "" >> "${HOME}/.bashrc"
-    echo "# Added by Bandwicsh installer" >> "${HOME}/.bashrc"
-    echo 'export PATH="${HOME}/.local/bin:${PATH}"' >> "${HOME}/.bashrc"
-    echo -e "  ${CYAN}~/.local/bin added to PATH in ~/.bashrc${NC}"
-    echo -e "  Run ${BOLD}source ~/.bashrc${NC} or open a new terminal to use ${BOLD}bandwicsh${NC}"
+    # Add to shell config files for future sessions
+    for RC in "${HOME}/.bashrc" "${HOME}/.bash_profile" "${HOME}/.profile"; do
+      if [[ -f "${RC}" ]] && ! grep -q 'bandwicsh' "${RC}" 2>/dev/null; then
+        echo "" >> "${RC}"
+        echo "# Added by Bandwicsh installer" >> "${RC}"
+        echo 'export PATH="${HOME}/.local/bin:${PATH}"' >> "${RC}"
+      fi
+    done
+    # Export in the CURRENT session immediately
+    export PATH="${BIN_DIR}:${PATH}"
+    echo -e "  ${CYAN}~/.local/bin ajouté au PATH (session courante + futures sessions)${NC}"
   fi
 }
 

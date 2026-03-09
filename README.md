@@ -11,9 +11,10 @@
 
 **Real-time bandwidth monitor — GNOME Shell extension**
 
-[![GNOME Shell](https://img.shields.io/badge/GNOME_Shell-45%2B-4A86CF?logo=gnome&logoColor=white)](https://extensions.gnome.org)
-[![License](https://img.shields.io/badge/license-GPL--3.0-green)](LICENSE)
+[![GNOME Shell](https://img.shields.io/badge/GNOME_Shell-42%2B-4A86CF?logo=gnome&logoColor=white)](https://github.com/Achaire-Zogo/NetObserver-zaz)
+[![License](https://img.shields.io/badge/license-GPL--3.0-brightgreen)](LICENSE)
 [![Version](https://img.shields.io/badge/version-1.0-blue)](#)
+[![Platform](https://img.shields.io/badge/platform-Linux-lightgrey?logo=linux)](https://github.com/Achaire-Zogo/NetObserver-zaz)
 
 </div>
 
@@ -21,20 +22,19 @@
 
 ## ✦ What it does
 
-Bandwicsh adds a compact, always-visible widget to the **top-right corner** of your GNOME panel showing:
+**NetObserver** adds a compact, always-visible widget to the **top-right corner** of your GNOME panel — zero configuration, zero click, instant visibility.
 
 | Element | Description |
 |---|---|
-| 📶 **Wi-Fi icon** | Live signal strength (Excellent / Good / OK / Weak / None) — switches to wired icon on Ethernet |
-| **↓ Mb/s** | Real-time download speed, updated every second |
-| **↑ Mb/s** | Real-time upload speed, updated every second |
+| **↓ Mb/s** | Real-time download speed, refreshed every second |
+| **↑ Mb/s** | Real-time upload speed, refreshed every second |
 
 Click the widget to open a **popup** with:
 - Active network interface name
-- Peak download & upload speeds
-- Reset peaks button
+- Peak download & upload recorded since last reset
+- **Reset peaks** button
 
-Speeds auto-scale: `Kb/s` → `Mb/s` → `Gb/s` depending on load.
+Speeds auto-scale intelligently: `Kb/s` → `Mb/s` → `Gb/s`
 
 ---
 
@@ -42,138 +42,157 @@ Speeds auto-scale: `Kb/s` → `Mb/s` → `Gb/s` depending on load.
 
 ```
 ┌──────────────────────────────────────────────────────────────────┐
-│  Activities                                      📶  ↓ 12.34 Mb/s│
-│                                                      ↑  0.87 Mb/s│
+│  Activities                                       ↓ 12.34 Mb/s  │
+│                                                   ↑  0.87 Mb/s  │
 └──────────────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-## ⚡ Quick Install
+## ⚡ Installation
 
-### Option 1 — Shell script (recommended)
+### Option 1 — Script (recommandé, tout automatique)
 
 ```bash
-git clone https://github.com/zaz/zaz-bandwicsh.git
-cd zaz-bandwicsh
+git clone https://github.com/Achaire-Zogo/NetObserver-zaz.git
+cd NetObserver-zaz
 chmod +x install.sh
 ./install.sh
 ```
 
-> On **Wayland**, log out and back in after install.  
-> On **X11**, press `Alt+F2`, type `r`, press `Enter` to reload the shell.
+L'installeur :
+- ✅ Vérifie la version de GNOME Shell
+- ✅ Copie l'extension
+- ✅ Installe la commande globale `bandwicsh`
+- ✅ Recharge GNOME Shell automatiquement *(X11)*
+- ✅ Active l'extension — **rien d'autre à faire**
 
-### Option 2 — `.deb` package (Ubuntu / Debian / Mint)
+> **Wayland** : après l'install, déconnectez-vous et reconnectez-vous, puis lancez `bandwicsh enable`.
+
+---
+
+### Option 2 — Paquet `.deb` (Ubuntu / Debian / Linux Mint)
 
 ```bash
-# Build
+# Cloner le dépôt
+git clone https://github.com/Achaire-Zogo/NetObserver-zaz.git
+cd NetObserver-zaz
+
+# Construire le .deb
 make deb
 
-# Install
+# Installer
 sudo dpkg -i dist/bandwicsh_1_all.deb
 
-# Enable
+# Activer
 gnome-extensions enable bandwicsh@zaz.gnome
-```
-
-### Option 3 — `.tar.gz` (any distro)
-
-```bash
-# Build
-make tgz
-
-# Extract & install
-tar -xzf dist/bandwicsh_1.tar.gz -C ~/.local/share/gnome-shell/extensions/
-mv ~/.local/share/gnome-shell/extensions/bandwicsh_1 \
-   ~/.local/share/gnome-shell/extensions/bandwicsh@zaz.gnome
-
-# Enable
-gnome-extensions enable bandwicsh@zaz.gnome
-```
-
-### Option 4 — `make install` (developer)
-
-```bash
-make install   # copies directly to ~/.local/share/gnome-shell/extensions/
-make reload    # disable + re-enable without logging out
 ```
 
 ---
 
-## 🗑 Uninstall
+### Option 3 — Archive `.tar.gz` (toute distro)
 
 ```bash
-# Script
+git clone https://github.com/Achaire-Zogo/NetObserver-zaz.git
+cd NetObserver-zaz
+
+# Construire l'archive
+make tgz
+
+# Extraire et installer
+tar -xzf dist/bandwicsh_1.tar.gz -C ~/.local/share/gnome-shell/extensions/
+mv ~/.local/share/gnome-shell/extensions/bandwicsh_1 \
+   ~/.local/share/gnome-shell/extensions/bandwicsh@zaz.gnome
+
+# Activer
+gnome-extensions enable bandwicsh@zaz.gnome
+```
+
+---
+
+### Option 4 — Développeur (`make`)
+
+```bash
+make install   # Installe dans ~/.local/share/gnome-shell/extensions/
+make reload    # Désactive + réactive sans déconnexion (X11)
+make clean     # Supprime le dossier dist/
+```
+
+---
+
+## 🛠 Commande globale `bandwicsh`
+
+Après installation, la commande `bandwicsh` est disponible depuis n'importe quel terminal :
+
+```bash
+bandwicsh enable      # Activer l'extension
+bandwicsh disable     # Désactiver l'extension
+bandwicsh status      # Afficher l'état actuel
+bandwicsh uninstall   # Supprimer complètement NetObserver du système
+```
+
+---
+
+## 🗑 Désinstallation
+
+```bash
+# Depuis n'importe où — supprime tout (extension + commande)
+bandwicsh uninstall
+
+# Ou depuis le dossier du projet
 ./install.sh uninstall
 
-# Or make
-make uninstall
-
-# Or dpkg
+# Ou via dpkg si installé en .deb
 sudo dpkg -r bandwicsh
 ```
 
 ---
 
-## ⚙ Requirements
+## ⚙ Configuration requise
 
-| Requirement | Version |
+| Élément | Version |
 |---|---|
-| GNOME Shell | **45 or higher** |
-| GLib / NetworkManager | bundled with GNOME |
-| `dpkg-deb` | only for `.deb` build |
+| GNOME Shell | **42 ou supérieur** |
+| Noyau Linux | avec `/proc/net/dev` (standard) |
+| `fakeroot` + `dpkg-deb` | uniquement pour construire le `.deb` |
 
-No external dependencies. No background daemons. Reads directly from `/sys/class/net/`.
+Aucune dépendance externe. Aucun daemon. Lecture directe depuis `/proc/net/dev` et `/sys/class/net/`.
 
 ---
 
-## 🏗 Project structure
+## 🏗 Structure du projet
 
 ```
-zaz-bandwicsh/
+NetObserver-zaz/
 ├── extension/
-│   ├── metadata.json       ← Extension identity & GNOME version targets
-│   ├── extension.js        ← Main logic (ES module, GNOME 45+ style)
-│   └── stylesheet.css      ← Panel widget styling
+│   ├── metadata.json       ← Identité de l'extension & versions GNOME cibles
+│   ├── extension.js        ← Logique principale (GNOME Shell 42+ legacy style)
+│   └── stylesheet.css      ← Style du widget panel
 ├── packaging/
-│   ├── control.in          ← Debian control template
-│   └── postinst            ← Post-install helper message
-├── Makefile                ← Build targets: install / deb / tgz / clean
-├── install.sh              ← Zero-dependency installer
+│   ├── control.in          ← Template de contrôle Debian
+│   └── postinst            ← Message post-installation
+├── Makefile                ← Cibles : install / deb / tgz / clean / reload
+├── install.sh              ← Installeur automatique
 └── README.md
 ```
 
 ---
 
-## 🔧 Build targets
+## � Fonctionnement
 
-```bash
-make install     # Install to ~/.local/share/gnome-shell/extensions/
-make uninstall   # Remove the extension
-make deb         # Build dist/bandwicsh_1_all.deb
-make tgz         # Build dist/bandwicsh_1.tar.gz
-make dist        # Build both deb and tgz
-make reload      # Reload the extension (X11 only, no logout needed)
-make clean       # Remove dist/ directory
-```
+1. **Détection d'interface** — Lit `/proc/net/dev` et sélectionne la première interface non-loopback active (`eth0`, `wlp3s0`, `enp2s0`…).
+2. **Compteurs d'octets** — Lit `/sys/class/net/<iface>/statistics/rx_bytes` et `tx_bytes` toutes les secondes.
+3. **Conversion** — `(Δoctets × 8) ÷ 1 048 576 = Mb/s` (mégabits, pas mégaoctets).
+4. **Auto-scaling** — Affichage automatique en `Kb/s`, `Mb/s` ou `Gb/s` selon la charge.
 
 ---
 
-## 📖 How it works
+## 📜 Licence
 
-1. **Interface detection** — Uses `NetworkManager` (via GObject introspection) to identify the active connection and its device interface (`eth0`, `wlp3s0`, etc.).
-2. **Byte counters** — Reads `/sys/class/net/<iface>/statistics/rx_bytes` and `tx_bytes` once per second.
-3. **Conversion** — `(Δbytes × 8) / 1 048 576 = Mb/s` (megabits, not megabytes).
-4. **Wi-Fi strength** — Queries the active `NMAccessPoint` for signal strength (0–100) and picks the matching symbolic icon tier.
-
----
-
-## 📜 License
-
-[GPL-3.0](LICENSE) — free to use, modify and redistribute.
+[GPL-3.0](LICENSE) — libre d'utilisation, modification et redistribution.
 
 ---
 
 <div align="center">
-Made with ♥ by <strong>zaz</strong>
+Made with ♥ by <strong>Achaire Zogo</strong>
 </div>
